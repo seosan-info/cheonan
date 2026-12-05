@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>천안 390px 확인용</title>
+<style>
+html,body{margin:0;background:#2f2f2f;font:12px/1.4 -apple-system,sans-serif;color:#fff}
+#bar{padding:6px 10px;background:#111;font-weight:700}
+#log{padding:4px 10px;color:#8f8}
+#wrap{width:390px;margin:0 auto;background:#fff}
+iframe{width:390px;height:860px;border:0;display:block;background:#fff}
+</style></head>
+<body>
+<div id="bar">390×860 iframe · 실제 사이트 미디어쿼리 기준 폭</div>
+<div id="log">errors: 0</div>
+<div id="wrap"><iframe id="f"></iframe></div>
+<script>
+var errs = [];
+function log(msg){ errs.push(msg); document.getElementById('log').textContent = 'errors: ' + errs.length + ' · ' + errs.slice(0,3).join(' | '); }
+window.addEventListener('message', function(e){ if (e && typeof e.data === 'string' && e.data.indexOf('ERR:') === 0) log(e.data.slice(4, 180)); });
+fetch('./index.html', {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(html){
+  var hook = '<base href="' + location.href.replace(/[^/]*$/, '') + '"><scr' + 'ipt>'
+    + 'window.addEventListener("error",function(e){parent.postMessage("ERR:"+(e.message||e.type),"*")});'
+    + 'window.addEventListener("unhandledrejection",function(e){parent.postMessage("ERR:promise "+e.reason,"*")});'
+    + 'var _ce=console.error;console.error=function(){parent.postMessage("ERR:console "+[].slice.call(arguments).join(" "),"*");_ce.apply(console,arguments)};'
+    + '</scr' + 'ipt>';
+  document.getElementById('f').srcdoc = html.replace(/<head([^>]*)>/i, function(m){ return m + hook; });
+}).catch(function(e){ log('fetch fail ' + e); });
+</script>
+</body></html>
