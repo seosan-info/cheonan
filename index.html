@@ -549,7 +549,7 @@ main{padding:20px 0 46px}
 /* ── 위치 차단 안내 알람 ────────────────────────────────────────
    브라우저가 이미 위치를 막아 시스템 허용 창이 뜨지 않을 때, 기본 alert 대신
    사이트 톤에 맞춘 가운데 카드로 띄운다. 확인·바깥 클릭·Esc로 닫힌다. */
-.locmodal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:22px}
+.locmodal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
 .locmodal[hidden]{display:none}
 .locmodal-back{position:absolute;inset:0;background:rgba(12,20,16,.5)}
 .locmodal-card{position:relative;z-index:1;width:100%;max-width:328px;padding:22px 20px 18px;border-radius:18px;
