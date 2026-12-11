@@ -1778,7 +1778,7 @@ const HUB_ROUTES = [{"n":"천안역","r":["2","6","7","9","10","11","16","24","5
 const TERM_BOOK = {
   kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',
   bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do',
-  korail: 'https://www.letskorail.com/ebizbf/EbizBfTicketSearch.do',
+  korail: 'https://www.korail.com/ticket/main',
   srt: 'https://etk.srail.kr/main.do'
 };
 const TERM_BANDS = [['am','오전 (~12시)'],['pm','오후 (12~18시)'],['ev','저녁 (18시~)']];
@@ -2591,7 +2591,7 @@ function railCard(r){
     <div class="tc-h"><span class="tbadge fx">철도</span><b class="tc-d">${r.from} → ${r.to}</b></div>
     <p class="tc-m">${r.kinds.join('·')} · 하루 ${r.n}회 · 첫차 ${r.first} · 막차 ${r.last}${r.dur ? ' · 약 ' + r.dur : ''}</p>
     <div class="tdirs"><div class="tdir"><div class="tc-times${many ? ' many' : ''}">${chips}</div></div></div>
-    <div class="tc-f"><a class="tbook" href="https://www.letskorail.com/ebizbf/EbizBfTicketSearch.do" target="_blank" rel="noopener">코레일 예매</a>
+    <div class="tc-f"><a class="tbook" href="https://www.korail.com/ticket/main" target="_blank" rel="noopener">코레일 예매</a>
       <a class="tbook" href="https://etk.srail.kr/main.do" target="_blank" rel="noopener">SRT 예매</a></div>
   </article>`;
 }
