@@ -12,8 +12,8 @@
 ## 구성
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 전체 (데이터 포함, 빌드 산출물) |
-| `_data.json` | 사이트 데이터 원본 (places·kids·events·deals·bus·meta) |
+| `index.html` | 페이지 전체 (데이터는 `data/*.json` 에서 받아 그린다) |
+| `data/*.json` | 사이트 데이터 (places·places-2·kids·events·deals·bus·meta — 파일당 2MB 이하) |
 | `sw.js` | 홈 화면 추가(PWA) 설치 조건용 최소 서비스워커 — 캐시 없음 |
 | `manifest.json` | 앱 이름·아이콘 설정 |
 | `banner.jpg` · `og.jpg` · `icon-*.png` | 이미지 자산 |
